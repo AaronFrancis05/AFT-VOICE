@@ -1,35 +1,40 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import {Tabs} from "expo-router";
+import {View,Text} from "react-native";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
-  return (
+export default function TabsLayout() {
+    return
     <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
-  );
+        screenOptions={{
+            headerShown: false ,
+            tabBarShowLabel:false,
+            tabBarItemStyle: {
+                width:'100%',
+                height:'100%',
+                justifyContent:"center",
+                alignItems:"center"
+            },
+            tabBarStyle:{
+                backgroundColor:'#0f0D23',
+                borderRadius:50,
+                marginHorizontal:20,
+                marginBottom:36,
+                height:60,
+                position:"absolute",
+                overflow:"hidden",
+                borderColor:"#0f0D23",
+
+            }
+        }} >
+        <Tabs.Screen
+            name="index"
+            options={{
+                title:"index",
+                tabBarIcon:({focused})=>(
+                    <View>
+                    <Text> Home</Text>
+                    </View>
+            )
+            }}
+        />
+    </Tabs>;
 }
