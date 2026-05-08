@@ -37,8 +37,8 @@
           }
         }
       ],
-      ["expo-fonts",{
-        "font": [
+      ["expo-font",{
+        "fonts": [
           "./assets/fonts/Ubuntu-Regular.ttf",
           "./assets/fonts/Ubuntu-Bold.ttf",
           "./assets/fonts/Ubuntu-BoldItalic.ttf",
@@ -53,7 +53,7 @@
     ],
     "experiments": {
       "typedRoutes": true,
-      "reactCompiler": true
+      "reactCompiler": false
     }
   }
 }

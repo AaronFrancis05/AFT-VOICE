@@ -3,3 +3,21 @@
 @import "tailwindcss/utilities.css";
 
 @import "nativewind/theme";
+
+@theme {
+    --font-ubuntu: "Ubuntu-Regular", sans-serif;
+    --font-ubuntu-bold: "Ubuntu-Bold", sans-serif;
+    --font-ubuntu-bold-italic: "Ubuntu-BoldItalic", sans-serif;
+    --font-ubuntu-light: "Ubuntu-Light", sans-serif;
+    --font-ubuntu-light-italic: "Ubuntu-LightItalic", sans-serif;
+    --font-ubuntu-italic: "Ubuntu-Italic", sans-serif;
+
+    --color-primary: #030014;
+    --color-secondary: #151312;
+    --color-rating-box: #221F3D;
+    --color-search-bar: #0F0D23;
+    --color-text: #9CA4AB;
+    --color-dark-accent: #AB8BFF;
+    --color-accent-text: #A8B5DB;
+    --color-secondary-text: #D6C7FF;
+}
