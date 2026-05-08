@@ -1,24 +1,30 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import {SplashScreen, Stack} from "expo-router";
+import "@/global.css"
+import {useFonts} from "expo-font";
+import {useEffect} from "react";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
 
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+  const [fontsLoaded]= useFonts(
+      {
+        "Ubuntu-Regular":require("../assets/fonts/Ubuntu-Regular.ttf"),
+        "Ubuntu-Bold":require("../assets/fonts/Ubuntu-Bold.ttf"),
+        "Ubuntu-BoldItalic":require("../assets/fonts/Ubuntu-BoldItalic.ttf"),
+        "Ubuntu-Light":require("../assets/fonts/Ubuntu-Light.ttf"),
+        "Ubuntu-LightItalic":require("../assets/fonts/Ubuntu-Light.ttf"),
+        "Ubuntu-Medium":require("../assets/fonts/Ubuntu-Medium.ttf"),
+        "Ubuntu-MediumItalic":require("../assets/fonts/Ubuntu-MediumItalic.ttf")
+        });
+
+  useEffect(()=>{
+    if(fontsLoaded){
+      SplashScreen.hideAsync();
+    }
+  },[fontsLoaded])
+  if(!fontsLoaded) return null;
+  return <Stack>
+    <Stack.Screen name="(auth)" options={{headerShown:false}} />
+    <Stack.Screen name="(tabs)" options={{headerShown:false}} />
+    <Stack.Screen name="analytics/[id]" options={{headerShown:false}} />
+  </Stack>;
 }
