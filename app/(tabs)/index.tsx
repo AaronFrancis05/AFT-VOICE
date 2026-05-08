@@ -1,11 +1,13 @@
 import { Text, View } from "react-native";
+import '@/global.css'
+import {SafeAreaView} from "react-native-safe-area-context";
 
 export default function Index() {
   return (
-    <View
-      className={"bg-amber-200"}
-    >
-      <Text>Home</Text>
-    </View>
+      <SafeAreaView
+          className={""}
+      >
+        <Text className={"text-orange-500"}>Home</Text>
+      </SafeAreaView>
   );
 }

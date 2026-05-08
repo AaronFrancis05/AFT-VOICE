@@ -2,7 +2,7 @@ import {Tabs} from "expo-router";
 import {View,Text} from "react-native";
 
 export default function TabsLayout() {
-    return
+    return (
     <Tabs
         screenOptions={{
             headerShown: false ,
@@ -31,10 +31,10 @@ export default function TabsLayout() {
                 title:"index",
                 tabBarIcon:({focused})=>(
                     <View>
-                    <Text> Home</Text>
+                    <Text className={"text-white"}> Home</Text>
                     </View>
             )
             }}
         />
-    </Tabs>;
+    </Tabs>);
 }
